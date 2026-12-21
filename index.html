@@ -60,7 +60,7 @@ form { width:100%; margin:0; overflow:auto; padding:1px 0 24px; }
 <div class="toolbar"><strong>Fillable Timecard</strong><span style="opacity:.8">A3 landscape · 10 pt Arial Narrow · centered text</span><button id="selectModeBtn" onclick="toggleCellSelection()" type="button">Select cells</button><button onclick="mergeSelectedCells()" type="button">Merge cells</button><button onclick="unmergeSelectedCells()" type="button">Unmerge</button><label style="display:inline-flex;align-items:center;gap:5px;color:#fff">Cell fill <input id="cellColor" onchange="applyCellFill()" style="width:34px;height:28px;padding:0;border:0" type="color" value="#fff2a8"/></label><button onclick="clearCellFill()" type="button">Clear fill</button><span aria-label="Text formatting" class="format-tools"><button aria-pressed="false" class="format-btn" id="boldBtn" onclick="toggleFormat('bold')" onmousedown="event.preventDefault()" title="Bold" type="button"><b>B</b></button><button aria-pressed="false" class="format-btn" id="italicBtn" onclick="toggleFormat('italic')" onmousedown="event.preventDefault()" title="Italic" type="button"><i>I</i></button><button aria-pressed="false" class="format-btn" id="underlineBtn" onclick="toggleFormat('underline')" onmousedown="event.preventDefault()" title="Underline" type="button"><u>U</u></button></span><span class="image-tools"><button id="uploadCellImageBtn" onclick="startCellImageUpload()" type="button">Upload image to current cell</button><button id="uploadSelectedCellsImageBtn" onclick="startSelectedCellsImageUpload()" type="button">Upload one image to selected cells</button><button onclick="clearCurrentCellImage()" type="button">Clear current cell image</button><button onclick="startEmployeeNameImageUpload('left')" type="button">Upload image above left employee name</button><button onclick="startEmployeeNameImageUpload('right')" type="button">Upload image above right employee name</button></span>
 <input accept="image/*" id="cellImageUpload" style="display:none" type="file" />
 <input accept="image/*" id="employeeNameImageUpload" style="display:none" type="file" />
-<button onclick="window.print()" type="button">Print / Save as PDF</button><button onclick="document.querySelector('form').reset()" type="button">Clear fields</button></div>
+<button onclick="downloadTimecardHalfAsImage('left')" type="button">Download Left Timecard as Image</button><button onclick="downloadTimecardHalfAsImage('right')" type="button">Download Right Timecard as Image</button><button onclick="document.querySelector('form').reset()" type="button">Clear fields</button></div>
 <form autocomplete="off"><div class="sheet"><svg height="841.889764pt" viewbox="0 0 1190.551181 841.889764" width="1190.551181pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <defs>
 <g>
@@ -1399,6 +1399,7 @@ form { width:100%; margin:0; overflow:auto; padding:1px 0 24px; }
 <input class="field center" name="L_day9_col5" aria-label="L_day9_col5" style="left:512.75pt;top:494.37pt;width:44.40pt;height:21.38pt" autocomplete="off">
 <input class="field center" name="L_day9_col6" aria-label="L_day9_col6" style="left:558.45pt;top:494.37pt;width:24.90pt;height:21.38pt" autocomplete="off">
 <input class="field center" name="L_day10_col0" aria-label="L_day10_col0" style="left:279.85pt;top:516.85pt;width:44.40pt;height:21.38pt" autocomplete="off"><input class="field center" name="L_day10_col1" aria-label="L_day10_col1" style="left:325.55pt;top:516.85pt;width:44.50pt;height:21.38pt" autocomplete="off"><input class="field center" name="L_day10_col2" aria-label="L_day10_col2" style="left:371.35pt;top:516.85pt;width:44.40pt;height:21.38pt" autocomplete="off"><input class="field center" name="L_day10_col3" aria-label="L_day10_col3" style="left:417.05pt;top:516.85pt;width:48.70pt;height:21.38pt" autocomplete="off"><input class="field center" name="L_day10_col4" aria-label="L_day10_col4" style="left:467.05pt;top:516.85pt;width:44.40pt;height:21.38pt" autocomplete="off"><input class="field center" name="L_day10_col5" aria-label="L_day10_col5" style="left:512.75pt;top:516.85pt;width:44.40pt;height:21.38pt" autocomplete="off"><input class="field center" name="L_day10_col6" aria-label="L_day10_col6" style="left:558.45pt;top:516.85pt;width:24.90pt;height:21.38pt" autocomplete="off"><input class="field center" name="L_day13_col0" aria-label="L_day13_col0" style="left:279.85pt;top:584.29pt;width:44.40pt;height:21.38pt" autocomplete="off"><input class="field center" name="L_day13_col1" aria-label="L_day13_col1" style="left:325.55pt;top:584.29pt;width:44.50pt;height:21.38pt" autocomplete="off"><input class="field center" name="L_day13_col2" aria-label="L_day13_col2" style="left:371.35pt;top:584.29pt;width:44.40pt;height:21.38pt" autocomplete="off"><input class="field center" name="L_day13_col3" aria-label="L_day13_col3" style="left:417.05pt;top:584.29pt;width:48.70pt;height:21.38pt" autocomplete="off"><input class="field center" name="L_day13_col4" aria-label="L_day13_col4" style="left:467.05pt;top:584.29pt;width:44.40pt;height:21.38pt" autocomplete="off"><input class="field center" name="L_day13_col5" aria-label="L_day13_col5" style="left:512.75pt;top:584.29pt;width:44.40pt;height:21.38pt" autocomplete="off"><input class="field center" name="L_day13_col6" aria-label="L_day13_col6" style="left:558.45pt;top:584.29pt;width:24.90pt;height:21.38pt" autocomplete="off"><input aria-label="L_day15_col0" autocomplete="off" class="field center" name="L_day15_col0" style="left:279.85pt;top:629.25pt;width:44.40pt;height:21.38pt"/><input aria-label="L_day15_col1" autocomplete="off" class="field center" name="L_day15_col1" style="left:325.55pt;top:629.25pt;width:44.50pt;height:21.38pt"/><input aria-label="L_day15_col2" autocomplete="off" class="field center" name="L_day15_col2" style="left:371.35pt;top:629.25pt;width:44.40pt;height:21.38pt"/><input aria-label="L_day15_col3" autocomplete="off" class="field center" name="L_day15_col3" style="left:417.05pt;top:629.25pt;width:48.70pt;height:21.38pt"/><input aria-label="L_day15_col4" autocomplete="off" class="field center" name="L_day15_col4" style="left:467.05pt;top:629.25pt;width:44.40pt;height:21.38pt"/><input aria-label="L_day15_col5" autocomplete="off" class="field center" name="L_day15_col5" style="left:512.75pt;top:629.25pt;width:44.40pt;height:21.38pt"/><input aria-label="L_day15_col6" autocomplete="off" class="field center" name="L_day15_col6" style="left:558.45pt;top:629.25pt;width:24.90pt;height:21.38pt"/><input aria-label="L_day14_col0" autocomplete="off" class="field center" name="L_day14_col0" style="left:279.85pt;top:606.77pt;width:44.40pt;height:21.38pt"/><input aria-label="L_day14_col1" autocomplete="off" class="field center" name="L_day14_col1" style="left:325.55pt;top:606.77pt;width:44.50pt;height:21.38pt"/><input aria-label="L_day14_col2" autocomplete="off" class="field center" name="L_day14_col2" style="left:371.35pt;top:606.77pt;width:44.40pt;height:21.38pt"/><input aria-label="L_day14_col3" autocomplete="off" class="field center" name="L_day14_col3" style="left:417.05pt;top:606.77pt;width:48.70pt;height:21.38pt"/><input aria-label="L_day14_col4" autocomplete="off" class="field center" name="L_day14_col4" style="left:467.05pt;top:606.77pt;width:44.40pt;height:21.38pt"/><input aria-label="L_day14_col5" autocomplete="off" class="field center" name="L_day14_col5" style="left:512.75pt;top:606.77pt;width:44.40pt;height:21.38pt"/><input aria-label="L_day14_col6" autocomplete="off" class="field center" name="L_day14_col6" style="left:558.45pt;top:606.77pt;width:24.90pt;height:21.38pt"/></div></form>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
 let activeField = null;
 let lastEditableField = null;
@@ -1628,5 +1629,89 @@ window.addEventListener('resize', fitDesktopSheet);
 window.addEventListener('orientationchange', fitDesktopSheet);
 fitDesktopSheet();
 syncFormatButtons();
+
+// Export either original half of the A3 timecard without rebuilding its layout.
+// The half is cropped from the existing sheet; a true 2 cm white margin is added.
+async function downloadTimecardHalfAsImage(side) {
+  if (typeof window.html2canvas !== 'function') {
+    alert('The image export library could not load. Please check your internet connection and try again.');
+    return;
+  }
+  const original = document.querySelector('.sheet');
+  if (!original) { alert('The timecard sheet could not be found.'); return; }
+
+  const halfWidthPt = 595.2755905; // Half of the original A3 landscape sheet.
+  const fullWidthPt = 1190.551181;
+  const sheetHeightPt = 841.889764;
+  const marginPt = 56.6929134; // 2 cm, expressed in CSS points.
+  const isRight = side === 'right';
+
+  const host = document.createElement('div');
+  host.style.cssText = [
+    'position:fixed', 'left:-20000px', 'top:0', 'z-index:-1',
+    'box-sizing:content-box', 'background:#fff',
+    `width:${halfWidthPt + marginPt * 2}pt`,
+    `height:${sheetHeightPt + marginPt * 2}pt`,
+    `padding:${marginPt}pt`, 'overflow:hidden'
+  ].join(';');
+
+  const crop = document.createElement('div');
+  crop.style.cssText = [
+    'position:relative', 'overflow:hidden', 'background:#fff',
+    `width:${halfWidthPt}pt`, `height:${sheetHeightPt}pt`
+  ].join(';');
+
+  const content = document.createElement('div');
+  content.style.cssText = [
+    'position:absolute', 'top:0',
+    `left:${isRight ? -halfWidthPt : 0}pt`,
+    `width:${fullWidthPt}pt`, `height:${sheetHeightPt}pt`
+  ].join(';');
+
+  const clone = original.cloneNode(true);
+  clone.style.cssText = [
+    'position:absolute', 'left:0', 'top:0', 'margin:0', 'zoom:1',
+    `width:${fullWidthPt}pt`, `height:${sheetHeightPt}pt`,
+    'box-shadow:none', 'overflow:hidden', 'background:#fff'
+  ].join(';');
+  clone.querySelectorAll('.cell-selected').forEach(el => el.classList.remove('cell-selected'));
+  clone.querySelectorAll(':focus').forEach(el => el.blur && el.blur());
+
+  while (clone.firstChild) content.appendChild(clone.firstChild);
+  crop.appendChild(content);
+  host.appendChild(crop);
+  document.body.appendChild(host);
+
+  try {
+    if (document.fonts && document.fonts.ready) await document.fonts.ready;
+    const canvas = await window.html2canvas(host, {
+      backgroundColor: '#ffffff',
+      scale: 2,
+      useCORS: true,
+      allowTaint: false,
+      logging: false,
+      width: host.offsetWidth,
+      height: host.offsetHeight,
+      windowWidth: Math.max(document.documentElement.clientWidth, host.offsetWidth),
+      windowHeight: Math.max(document.documentElement.clientHeight, host.offsetHeight)
+    });
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+    if (!blob) throw new Error('PNG image creation failed.');
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `Timecard_${isRight ? 'Right' : 'Left'}.png`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  } catch (error) {
+    console.error('Timecard image export failed:', error);
+    alert('Unable to create the timecard image. Please try again.');
+  } finally {
+    host.remove();
+  }
+}
+
 </script>
 </body></html>
